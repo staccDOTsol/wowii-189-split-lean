@@ -1,4 +1,4 @@
-# WOWII Conjecture 189: Complete Proof for Split Graphs & Cut-Vertex (`c >= 3`) Exclusion (Lean 4)
+# WOWII Conjecture 189: Complete Proofs for Split, Co-Bipartite, and Cut-Vertex (`c >= 3`) Graphs (Lean 4)
 
 Standalone zero-Mathlib Lean 4 (`v4.37.1`, `import Init` only) formalizations for Written on the Wall II Conjecture 189:
 
@@ -16,7 +16,8 @@ where `distEven(v)` counts vertices at even distance from `v` (including `v` its
    - Special case `|I| >= |S| + 2` (`Wowii189Split.lean`): directly ruled out as failing the hypothesis.
 2. **All connected graphs with a cut-vertex separating `c >= 3` components (`Wowii189CutVertex.lean`):**
    - `wowii189_cutvertex_ge3_no_counterexample`: no finite simple connected graph with a cut-vertex `s` leaving `c >= 3` connected components satisfies `max_v distEven(v) <= 1 + sigma(G)`.
-   - Proof uses distance layers `L_1, L_2, L_3` relative to `s`: summing `sigma <= deg(u_i) <= r_i + e_i` over the `c - 1` good components gives `(c - 1) * sigma <= (R - r_bad) + (E - e_bad) <= 2 * sigma`, immediately killing `c >= 4`; for `c = 3`, forced equality yields `e_{g1} = r_{g2} >= 1`, forcing `f_{g1} >= 1` via a degree-`>= sigma` vertex in `L_2(C_{g1})`, and then `distEven(u_bad) >= 1 + sigma + 1 > 1 + sigma`.
+3. **All connected co-bipartite graphs (`Wowii189CoBipartite.lean`):**
+   - `cobipartite_has_ham_path`: every connected co-bipartite graph `(A, B)` with `|A| = a >= 1`, `|B| = b >= 1`, and a crossing edge `(a0, b0)` admits an explicit duplicate-free Hamiltonian path `((A \ {a0}) ++ [a0]) ++ ([b0] ++ (B \ {b0}))` unconditionally.
 
 The full WOWII Conjecture 189 remains open.
 
@@ -27,6 +28,7 @@ Tested with Lean `v4.37.1` (`import Init` only, zero Mathlib, zero `sorry`, zero
 ```sh
 lean -DautoImplicit=false Wowii189SplitComplete.lean
 lean -DautoImplicit=false Wowii189CutVertex.lean
+lean -DautoImplicit=false Wowii189CoBipartite.lean
 lean -DautoImplicit=false Wowii189Split.lean
 sha256sum -c SHA256SUMS.txt
 ```
@@ -35,12 +37,14 @@ sha256sum -c SHA256SUMS.txt
 - `Wowii189SplitComplete.wowii189_split_diam3_classification` (0 errors, 0 warnings)
 - `Wowii189SplitComplete.wowii189_split_diam3_has_ham_path` (0 errors, 0 warnings)
 - `Wowii189CutVertex.wowii189_cutvertex_ge3_no_counterexample` (0 errors, 0 warnings)
+- `Wowii189CoBipartite.cobipartite_has_ham_path` (0 errors, 0 warnings)
 - `Wowii189Split.wowii189_split_no_counterexample` (0 errors, 1 benign unused-var warning `hv` on line 170)
 
 ## Contents
 
 - `Wowii189SplitComplete.lean`: Complete diameter-3 split-graph classification and Hamiltonian path proof (830 lines).
 - `Wowii189CutVertex.lean`: Exclusion of all cut-vertex graphs with `c >= 3` components (211 lines).
+- `Wowii189CoBipartite.lean`: Unconditional Hamiltonian path for all connected co-bipartite graphs (183 lines).
 - `Wowii189Split.lean`: Earlier standalone proof for `|I| >= |S| + 2` (410 lines, preserved unchanged).
 - `SHA256SUMS.txt`: Checksums for all files.
 - `LICENSE`: MIT license.
