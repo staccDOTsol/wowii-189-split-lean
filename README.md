@@ -22,8 +22,10 @@ where `distEven(v)` counts vertices at even distance from `v` (including `v` its
    - `cobipartite_has_ham_path`: every connected co-bipartite graph `(A, B)` with `|A| = a >= 1`, `|B| = b >= 1`, and a crossing edge `(a0, b0)` admits an explicit duplicate-free Hamiltonian path `((A \ {a0}) ++ [a0]) ++ ([b0] ++ (B \ {b0}))` unconditionally.
 5. **All unbalanced graphs with `|I| >= |B| + 2` and `2 * sigma(G) > |B|` (`Wowii189Alpha.lean`, arbitrary non-clique `B`):**
    - `wowii189_alpha_high_sigma_no_cex`: for any finite simple connected graph with vertex partition `V = I u B` (`I` nodup independent set, `|I| >= |B| + 2`), `2 * sigma(G) > |B|`, and no assumption on `G[B]` or `diam(G)`, proves there exists `u in I` with `commonEvenCount G I B u > 1 + sigma(G)`. Note: the bridge from `commonEvenCount` to `distEven` (and `degIn` to full `deg_G`) applies when `B` is nodup and `I` is independent.
+6. **WOWII Conjecture 199: minimum vertex cuts separating `c >= k + 2` arbitrary components (`Wowii199MinCut.lean`):**
+   - `wowii199_mincut_no_cex`: for any `k`, any `c >= k + 2`, any cut vertex `s` outside components `0..c-1` adjacent to at least one vertex in each component `i < c`, and pairwise non-adjacency between distinct components `i, j < c`, constructs an explicit `Nodup` induced star `K_{1, c}` (`IsInducedStar G s reps`) of size `c + 1 >= k + 3 > 2 + k`, with kernel-verified non-vacuity witness `star4_witness` (`K_{1,3}`, `n=4, k=1, c=3`).
 
-The full WOWII Conjecture 189 remains open.
+The full WOWII Conjectures 189 and 199 remain open.
 
 ## Verification
 
@@ -35,6 +37,7 @@ lean -DautoImplicit=false Wowii189CutVertex.lean
 lean -DautoImplicit=false Wowii189Cut2.lean
 lean -DautoImplicit=false Wowii189CoBipartite.lean
 lean -DautoImplicit=false Wowii189Alpha.lean
+lean -DautoImplicit=false Wowii199MinCut.lean
 lean -DautoImplicit=false Wowii189Split.lean
 sha256sum -c SHA256SUMS.txt
 ```
@@ -46,6 +49,7 @@ sha256sum -c SHA256SUMS.txt
 - `Wowii189Cut2.wowii189_c2_reduction` (0 errors, 0 warnings)
 - `Wowii189CoBipartite.cobipartite_has_ham_path` (0 errors, 0 warnings)
 - `Wowii189Alpha.wowii189_alpha_high_sigma_no_cex` (0 errors, 0 warnings)
+- `Wowii199MinCut.wowii199_mincut_no_cex` (0 errors, 0 warnings; `induced_star_leaf_unique_nbr` uses 0 axioms)
 - `Wowii189Split.wowii189_split_no_counterexample` (0 errors, 1 benign unused-var warning `hv` on line 170)
 
 ## Contents
@@ -55,6 +59,7 @@ sha256sum -c SHA256SUMS.txt
 - `Wowii189Cut2.lean`: Exact layer-size reduction for `c = 2` cut-vertex graphs (60 lines).
 - `Wowii189CoBipartite.lean`: Unconditional Hamiltonian path for all connected co-bipartite graphs (183 lines).
 - `Wowii189Alpha.lean`: Exclusion of unbalanced graphs with `|I| >= |B| + 2`, `2 * sigma(G) > |B|`, and arbitrary non-clique `B` (274 lines).
+- `Wowii199MinCut.lean`: WOWII Conjecture 199 induced-star `K_{1, c}` exclusion for minimum cuts separating `c >= k + 2` arbitrary components (185 lines).
 - `Wowii189Split.lean`: Earlier standalone proof for `|I| >= |S| + 2` (410 lines, preserved unchanged).
 - `SHA256SUMS.txt`: Checksums for all files.
 - `LICENSE`: MIT license.
