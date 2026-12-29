@@ -20,6 +20,8 @@ where `distEven(v)` counts vertices at even distance from `v` (including `v` its
    - `wowii189_c2_reduction`: for any `c = 2` graph `G = C1 u {s} u C2` satisfying `max_v distEven(v) <= 1 + sigma(G)`, proves `m1 <= 2 * sigma`, `m2 <= 2 * sigma`, `m1 + m2 <= 3 * sigma`, placing the smaller component strictly inside Dirac's regime (`m1 <= 2 * (sigma - 1)` for `sigma >= 4`) and the larger component inside Ore's regime except for the 2-value band `m2 in {2 * sigma - 1, 2 * sigma}` (at `m2 = 2 * sigma`, necessarily `odd2 = even2 = sigma` and `even1 = 0`).
 4. **All connected co-bipartite graphs (`Wowii189CoBipartite.lean`):**
    - `cobipartite_has_ham_path`: every connected co-bipartite graph `(A, B)` with `|A| = a >= 1`, `|B| = b >= 1`, and a crossing edge `(a0, b0)` admits an explicit duplicate-free Hamiltonian path `((A \ {a0}) ++ [a0]) ++ ([b0] ++ (B \ {b0}))` unconditionally.
+5. **All unbalanced graphs with `|I| >= |B| + 2` and `2 * sigma(G) > |B|` (`Wowii189Alpha.lean`, arbitrary non-clique `B`):**
+   - `wowii189_alpha_high_sigma_no_cex`: for any finite simple connected graph with vertex partition `V = I u B` (`I` nodup independent set, `|I| >= |B| + 2`), `2 * sigma(G) > |B|`, and no assumption on `G[B]` or `diam(G)`, proves there exists `u in I` with `commonEvenCount G I B u > 1 + sigma(G)`. Note: the bridge from `commonEvenCount` to `distEven` (and `degIn` to full `deg_G`) applies when `B` is nodup and `I` is independent.
 
 The full WOWII Conjecture 189 remains open.
 
@@ -32,6 +34,7 @@ lean -DautoImplicit=false Wowii189SplitComplete.lean
 lean -DautoImplicit=false Wowii189CutVertex.lean
 lean -DautoImplicit=false Wowii189Cut2.lean
 lean -DautoImplicit=false Wowii189CoBipartite.lean
+lean -DautoImplicit=false Wowii189Alpha.lean
 lean -DautoImplicit=false Wowii189Split.lean
 sha256sum -c SHA256SUMS.txt
 ```
@@ -42,6 +45,7 @@ sha256sum -c SHA256SUMS.txt
 - `Wowii189CutVertex.wowii189_cutvertex_ge3_no_counterexample` (0 errors, 0 warnings)
 - `Wowii189Cut2.wowii189_c2_reduction` (0 errors, 0 warnings)
 - `Wowii189CoBipartite.cobipartite_has_ham_path` (0 errors, 0 warnings)
+- `Wowii189Alpha.wowii189_alpha_high_sigma_no_cex` (0 errors, 0 warnings)
 - `Wowii189Split.wowii189_split_no_counterexample` (0 errors, 1 benign unused-var warning `hv` on line 170)
 
 ## Contents
@@ -50,6 +54,7 @@ sha256sum -c SHA256SUMS.txt
 - `Wowii189CutVertex.lean`: Exclusion of all cut-vertex graphs with `c >= 3` components (211 lines).
 - `Wowii189Cut2.lean`: Exact layer-size reduction for `c = 2` cut-vertex graphs (60 lines).
 - `Wowii189CoBipartite.lean`: Unconditional Hamiltonian path for all connected co-bipartite graphs (183 lines).
+- `Wowii189Alpha.lean`: Exclusion of unbalanced graphs with `|I| >= |B| + 2`, `2 * sigma(G) > |B|`, and arbitrary non-clique `B` (274 lines).
 - `Wowii189Split.lean`: Earlier standalone proof for `|I| >= |S| + 2` (410 lines, preserved unchanged).
 - `SHA256SUMS.txt`: Checksums for all files.
 - `LICENSE`: MIT license.
