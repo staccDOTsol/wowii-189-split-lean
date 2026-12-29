@@ -1,4 +1,4 @@
-# WOWII Conjecture 189: Complete Proofs for Split, Co-Bipartite, and Cut-Vertex (`c >= 3`) Graphs (Lean 4)
+# WOWII Conjecture 189: Complete Proofs for Split, Co-Bipartite, and Cut-Vertex Graphs (Lean 4)
 
 Standalone zero-Mathlib Lean 4 (`v4.37.1`, `import Init` only) formalizations for Written on the Wall II Conjecture 189:
 
@@ -16,7 +16,9 @@ where `distEven(v)` counts vertices at even distance from `v` (including `v` its
    - Special case `|I| >= |S| + 2` (`Wowii189Split.lean`): directly ruled out as failing the hypothesis.
 2. **All connected graphs with a cut-vertex separating `c >= 3` components (`Wowii189CutVertex.lean`):**
    - `wowii189_cutvertex_ge3_no_counterexample`: no finite simple connected graph with a cut-vertex `s` leaving `c >= 3` connected components satisfies `max_v distEven(v) <= 1 + sigma(G)`.
-3. **All connected co-bipartite graphs (`Wowii189CoBipartite.lean`):**
+3. **Reduction for `c = 2` cut-vertex graphs (`Wowii189Cut2.lean`):**
+   - `wowii189_c2_reduction`: for any `c = 2` graph `G = C1 u {s} u C2` satisfying `max_v distEven(v) <= 1 + sigma(G)`, proves `m1 <= 2 * sigma`, `m2 <= 2 * sigma`, `m1 + m2 <= 3 * sigma`, placing the smaller component strictly inside Dirac's regime (`m1 <= 2 * (sigma - 1)` for `sigma >= 4`) and the larger component inside Ore's regime except for the 2-value band `m2 in {2 * sigma - 1, 2 * sigma}` (at `m2 = 2 * sigma`, necessarily `odd2 = even2 = sigma` and `even1 = 0`).
+4. **All connected co-bipartite graphs (`Wowii189CoBipartite.lean`):**
    - `cobipartite_has_ham_path`: every connected co-bipartite graph `(A, B)` with `|A| = a >= 1`, `|B| = b >= 1`, and a crossing edge `(a0, b0)` admits an explicit duplicate-free Hamiltonian path `((A \ {a0}) ++ [a0]) ++ ([b0] ++ (B \ {b0}))` unconditionally.
 
 The full WOWII Conjecture 189 remains open.
@@ -28,6 +30,7 @@ Tested with Lean `v4.37.1` (`import Init` only, zero Mathlib, zero `sorry`, zero
 ```sh
 lean -DautoImplicit=false Wowii189SplitComplete.lean
 lean -DautoImplicit=false Wowii189CutVertex.lean
+lean -DautoImplicit=false Wowii189Cut2.lean
 lean -DautoImplicit=false Wowii189CoBipartite.lean
 lean -DautoImplicit=false Wowii189Split.lean
 sha256sum -c SHA256SUMS.txt
@@ -37,6 +40,7 @@ sha256sum -c SHA256SUMS.txt
 - `Wowii189SplitComplete.wowii189_split_diam3_classification` (0 errors, 0 warnings)
 - `Wowii189SplitComplete.wowii189_split_diam3_has_ham_path` (0 errors, 0 warnings)
 - `Wowii189CutVertex.wowii189_cutvertex_ge3_no_counterexample` (0 errors, 0 warnings)
+- `Wowii189Cut2.wowii189_c2_reduction` (0 errors, 0 warnings)
 - `Wowii189CoBipartite.cobipartite_has_ham_path` (0 errors, 0 warnings)
 - `Wowii189Split.wowii189_split_no_counterexample` (0 errors, 1 benign unused-var warning `hv` on line 170)
 
@@ -44,6 +48,7 @@ sha256sum -c SHA256SUMS.txt
 
 - `Wowii189SplitComplete.lean`: Complete diameter-3 split-graph classification and Hamiltonian path proof (830 lines).
 - `Wowii189CutVertex.lean`: Exclusion of all cut-vertex graphs with `c >= 3` components (211 lines).
+- `Wowii189Cut2.lean`: Exact layer-size reduction for `c = 2` cut-vertex graphs (60 lines).
 - `Wowii189CoBipartite.lean`: Unconditional Hamiltonian path for all connected co-bipartite graphs (183 lines).
 - `Wowii189Split.lean`: Earlier standalone proof for `|I| >= |S| + 2` (410 lines, preserved unchanged).
 - `SHA256SUMS.txt`: Checksums for all files.
