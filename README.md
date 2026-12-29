@@ -1,3 +1,5 @@
+> **Support independent research (one-time or monthly):** [Sponsor on GitHub Sponsors](https://github.com/sponsors/staccDOTsol)
+
 # WOWII Conjecture 189: Complete Proofs for Split, Co-Bipartite, and Cut-Vertex Graphs (Lean 4)
 
 Standalone zero-Mathlib Lean 4 (`v4.37.1`, `import Init` only) formalizations for Written on the Wall II Conjecture 189:
